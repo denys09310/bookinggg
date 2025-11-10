@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %} Головна сторінка {% endblock %}
+{% block content %}
+<h1>Готель LogikaHotel</h1>
+{% for room in rooms %}
+  <div class="card" style="width: 18rem;">
+  {% if room.image %}
+    <img src="{{room.image.url}}" class="card-img-top">
+  {% endif %}
+    <div class="card-body">
+    <h5 class="card-title">Номер {{room.title}}</h5>
+    <p class="card-text">{{room.price}} грн/добу</p>
+    <p class="card-text">Місць: {{room.capacity}}</p>
+    <a href="#" class="btn btn-primary"> Забронювати</a>
+  </div>
+  </div>
+{% endfor %}
+{% endblock %}
